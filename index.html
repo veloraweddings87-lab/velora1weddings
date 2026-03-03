@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Wedding Invitation</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  text-align: center;
+  background: #f8f5f0;
+  overflow-x: hidden;
+}
+
+.hero {
+  height: 100vh;
+  background: url('https://images.unsplash.com/photo-1522673607200-164d1b6ce486') center/cover;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  color: white;
+}
+
+h1 {
+  font-size: 60px;
+}
+
+button {
+  padding: 15px 30px;
+  font-size: 18px;
+  background: white;
+  border: none;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: gold;
+}
+
+.section {
+  padding: 80px 20px;
+}
+
+.countdown {
+  font-size: 30px;
+  margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="hero">
+  <h1>Ardit & Sara</h1>
+  <p>25 Gusht 2026</p>
+  <button onclick="scrollToDetails()">Hap Ftesën</button>
+</div>
+
+<div class="section" id="details">
+  <h2>Detajet e Dasmës</h2>
+  <p>Lokacioni: Emerald Hotel</p>
+  <div class="countdown" id="timer"></div>
+</div>
+
+<script>
+function scrollToDetails() {
+  document.getElementById("details").scrollIntoView({behavior: "smooth"});
+}
+
+const weddingDate = new Date("Aug 25, 2026 18:00:00").getTime();
+
+setInterval(function() {
+  const now = new Date().getTime();
+  const distance = weddingDate - now;
+
+  const days = Math.floor(distance / (1000 * 60 * 60 * 24));
+
+  document.getElementById("timer").innerHTML =
+    days + " ditë deri në dasmë";
+}, 1000);
+</script>
+
+</body>
+</html>
